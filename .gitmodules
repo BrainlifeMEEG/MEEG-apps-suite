@@ -267,3 +267,9 @@
 [submodule "mark-bad-epo"]
 	path = mark-bad-epo
 	url = git@github.com:BrainlifeMEEG/mark-bad-epo.git
+[submodule "local_scripts/WakemanRepro"]
+	path = local_scripts/WakemanRepro
+	url = git@github.com:dnacombo/WakemanRepro.git
+[submodule "local_scripts/ReproduceProject"]
+	path = local_scripts/ReproduceProject
+	url = git@github.com:dnacombo/ReproduceProject.git
