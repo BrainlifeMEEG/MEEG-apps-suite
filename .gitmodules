@@ -276,3 +276,6 @@
 [submodule "local_scripts/BrainlifePipelineCLI"]
 	path = local_scripts/BrainlifePipelineCLI
 	url = git@github.com:BrainlifeMEEG/BrainlifePipelineCLI.git
+[submodule "filter-chpi"]
+	path = filter-chpi
+	url = git@github.com:BrainlifeMEEG/filter-chpi.git

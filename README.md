@@ -25,7 +25,7 @@ Each app also carries its own `brainlife_utils/` submodule (shared helpers, from
 | Format conversion to MNE `.fif` | `bdf2mne`, `brainvision2mne`, `ctf2mne`, `edf2mne`, `eeglab2mne`, `egi2mne`, `fif2mne` |
 | MEG (FIF) specific | `maxwell-filter`, `head-pos` |
 | Preparing raw data | `add-flat-chan`, `add-montage`, `average-channels`, `bad-channels`, `concat`, `crop-raw`, `interpolate-raw`, `mark-bad-raw`, `resampling` |
-| Filtering | `filter-raw`, `filter-epo` |
+| Filtering | `filter-raw`, `filter-epo`, `filter-chpi` |
 | Artifact projectors (SSP / ICA) | `SSP-projectors-ECG`, `SSP-projectors-EOG`, `emptyroom-proj`, `SSP-apply`, `plot_proj_topomaps-raw`, `ICA-fit`, `ICA-fit-epo`, `ICA-apply`, `ICA-apply-epo`, `ICA-plot`, `autoreject` |
 | Denoising | `gedai`, `gedai-epo` |
 | Events and epochs | `events`, `eventslog`, `epoch`, `drop-bad-epo`, `mark-bad-epo`, `interpolate`, `rereference`, `apply-baseline`, `plot-epochs` |
