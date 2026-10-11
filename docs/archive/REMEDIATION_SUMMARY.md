@@ -1,5 +1,5 @@
 > **Archived 2026-10-09.** Historical record of the July 2026 compliance pass;
-> `COMPLIANCE_AUDIT.md` no longer exists. Current rules live in `agent-instructions.md`.
+> `COMPLIANCE_AUDIT.md` no longer exists. Current rules live in `CLAUDE.md`.
 > Items from this file still open as of 2026-10-09:
 > - `filter-epo/main.py:60` reads `config['epo']`.
 > - `psd` and `epoch-psd` still call the deprecated `psd_welch`/`psd_multitaper`/`plot_psd`.

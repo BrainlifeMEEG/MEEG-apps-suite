@@ -15,7 +15,7 @@ A DOI (`10.25663/brainlife.app.<n>`) is assigned separately by the platform, not
 
 ## Auth
 
-Follow "Authentication" in `agent-instructions.md`.
+Follow "Authentication" in `CLAUDE.md`.
 
 ## Critical gotcha #1: `admins` is unrecoverable if omitted
 

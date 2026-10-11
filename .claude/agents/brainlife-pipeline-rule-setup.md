@@ -15,7 +15,7 @@ A ready-made helper already implements this end to end, including replicating th
 
 ## Auth
 
-Follow "Authentication" in `agent-instructions.md`. The helper script reads the cached token automatically.
+Follow "Authentication" in `CLAUDE.md`. The helper script reads the cached token automatically.
 
 ## Procedure
 

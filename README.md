@@ -24,11 +24,11 @@ Each app also carries its own `brainlife_utils/` submodule (shared helpers, from
 |---|---|
 | Format conversion to MNE `.fif` | `bdf2mne`, `brainvision2mne`, `ctf2mne`, `edf2mne`, `eeglab2mne`, `egi2mne`, `fif2mne` |
 | MEG (FIF) specific | `maxwell-filter`, `head-pos` |
-| Preparing raw data | `add-flat-chan`, `add-montage`, `average-channels`, `concat`, `crop-raw`, `interpolate-raw`, `mark-bad-raw`, `resampling` |
+| Preparing raw data | `add-flat-chan`, `add-montage`, `average-channels`, `bad-channels`, `concat`, `crop-raw`, `interpolate-raw`, `mark-bad-raw`, `resampling` |
 | Filtering | `filter-raw`, `filter-epo` |
 | Artifact projectors (SSP / ICA) | `SSP-projectors-ECG`, `SSP-projectors-EOG`, `emptyroom-proj`, `SSP-apply`, `plot_proj_topomaps-raw`, `ICA-fit`, `ICA-fit-epo`, `ICA-apply`, `ICA-apply-epo`, `ICA-plot`, `autoreject` |
 | Denoising | `gedai`, `gedai-epo` |
-| Events and epochs | `events`, `eventslog`, `epoch`, `drop-bad-epo`, `interpolate`, `rereference`, `apply-baseline`, `plot-epochs` |
+| Events and epochs | `events`, `eventslog`, `epoch`, `drop-bad-epo`, `mark-bad-epo`, `interpolate`, `rereference`, `apply-baseline`, `plot-epochs` |
 | Evoked responses | `evoked-averaged`, `average-erp` |
 | Spectral features | `psd`, `epoch-psd`, `peak-amplitude`, `peak-frequency` |
 | Data information | `info-raw`, `info-epo`, `info-evoked` |
@@ -39,7 +39,7 @@ Each app's own `README.md` documents its inputs, outputs and configuration param
 
 ## Developing apps
 
-- **[agent-instructions.md](agent-instructions.md)** is the single source of conventions: app
+- **[CLAUDE.md](CLAUDE.md)** is the single source of conventions: app
   structure, `brainlife_utils` usage, output naming, `product.json`, Docker images, the App
   README policy, and how to work with the brainlife.io CLI and API.
 - **[.claude/agents/](.claude/agents/)** holds the Claude Code agents that apply those rules:
@@ -47,8 +47,11 @@ Each app's own `README.md` documents its inputs, outputs and configuration param
   app runs from, and setting up pipeline rules.
 - **[docker-mne/](docker-mne/)**, **[docker-mne-freesurfer/](docker-mne-freesurfer/)** and
   **[docker-mne-fsaverage/](docker-mne-fsaverage/)** hold the container images the apps run in.
-- **[local_scripts/](local_scripts/)** holds project-level tooling (pipeline reproduction,
-  rule setup).
+- **[local_scripts/](local_scripts/)** holds project-level tooling, each as its own submodule:
+  [BrainlifePipelineCLI](https://github.com/BrainlifeMEEG/BrainlifePipelineCLI) (reusable
+  pipeline-scripting engine and rule CLI), and two project-specific reproductions,
+  [WakemanRepro](https://github.com/dnacombo/WakemanRepro) and
+  [ReproduceProject](https://github.com/dnacombo/ReproduceProject) (private).
 - **[docs/archive/](docs/archive/)** holds superseded reports, kept for history.
 
 ## Citation

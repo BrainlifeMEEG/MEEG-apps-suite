@@ -15,7 +15,7 @@ The `bl` CLI has no subcommand for this (`bl app` only has `query`/`run`/`wait`)
 
 ## Auth
 
-Follow "Authentication" in `agent-instructions.md` (token location, expired-JWT handling, admins-only edit rights). An app whose `_canedit` is false can't be updated from this account; report that to the user instead of attempting the PUT.
+Follow "Authentication" in `CLAUDE.md` (token location, expired-JWT handling, admins-only edit rights). An app whose `_canedit` is false can't be updated from this account; report that to the user instead of attempting the PUT.
 
 ## Procedure, given an app name/directory and a target branch
 
