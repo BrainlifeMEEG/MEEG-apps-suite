@@ -273,3 +273,6 @@
 [submodule "local_scripts/ReproduceProject"]
 	path = local_scripts/ReproduceProject
 	url = git@github.com:dnacombo/ReproduceProject.git
+[submodule "local_scripts/BrainlifePipelineCLI"]
+	path = local_scripts/BrainlifePipelineCLI
+	url = git@github.com:BrainlifeMEEG/BrainlifePipelineCLI.git
