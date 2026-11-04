@@ -279,3 +279,6 @@
 [submodule "filter-chpi"]
 	path = filter-chpi
 	url = git@github.com:BrainlifeMEEG/filter-chpi.git
+[submodule "annotate-raw"]
+	path = annotate-raw
+	url = git@github.com:BrainlifeMEEG/annotate-raw.git
