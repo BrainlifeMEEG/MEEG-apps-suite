@@ -12,7 +12,8 @@ You audit one or more brainlife app directories in this repo against the rules i
 - **Structure** — "Standard App Components": `main`, `main.py`, `config.json`, `README.md`, `brainlife_utils/` as a real submodule, no local helper module.
 - **`main`** — image is one of those in "Docker images".
 - **`main.py`** — "Code Conventions", "Output file naming conventions" (including the multi-input `<type>_<n>.fif` exception), "Product Metadata Convention", "Testing Considerations" (clean exit on bad config).
-- **`config.json`** — no comment-style keys.
+- **`config.json`** — no comment-style keys; example input paths are neutral placeholders.
+- **Dataset-agnostic** — "Apps are dataset-agnostic": `grep -inE` the app's `main.py`, `main`, `config.json` and `README.md` for the dataset/study names listed there and for `ds` followed by six digits; any hit outside a README `Citations` method citation is a violation.
 - **`README.md`** — run every item of the "README checklist". To check item 4, list the config keys `main.py` actually reads (`config['...']`, `config.get('...')`, and keys listed in validation tables) and compare them with the README's Configuration Parameters table and Inputs.
 - **Repo hygiene** (only when auditing the whole repo) — "Repository Hygiene".
 

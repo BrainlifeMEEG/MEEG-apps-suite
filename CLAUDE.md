@@ -137,6 +137,17 @@ the README there before adding or bumping an image. Extra Python packages not in
 - Build `product.json` via the `product_items` accumulator pattern — see "Product Metadata Convention" below
 - Generate base64-encoded images for web display
 
+### Apps are dataset-agnostic:
+Apps are generic tools and are not related to any dataset, study or reproduction project. Nothing in an app directory (`main.py`, `main`, `config.json`, `README.md`, comments, docstrings, example paths) and no commit message in an app repo may name, cite or point at:
+- a specific dataset, by name, ID or path (e.g. `ds000117`, OpenNeuro/openfMRI IDs, `datasets/...` paths, dataset-specific BIDS entities such as a task name);
+- a study, paper or project we are reproducing or working on (Wakeman & Henson, Jas et al. 2018, Latinus, and any other).
+
+Rules:
+- Justify an app change in generic terms (channel types, behaviour, data properties), never by what a dataset or an original pipeline does. Dataset-specific reasoning, comparisons with original scripts and paper citations go in `local_scripts/<project>/` (or the chat), not in the app.
+- `config.json` example input paths are neutral placeholders (e.g. `/path/to/sub-01_task-example_raw.fif`), not paths into a real dataset.
+- Citing the paper of a method an app implements (e.g. the autoreject package) is attribution and goes in the README `Citations` section; that is the only allowed paper mention.
+- Before committing in an app, grep the diff and the commit message for the names above and for `ds` followed by six digits.
+
 ### Output file naming conventions:
 - Raw data files should be called raw.fif
 - Epoched data files should be called epo.fif
@@ -261,6 +272,7 @@ only if every item passes:
 6. All six funding badges present, including both NIH grants.
 7. No duplicate trailing `## Citation`, no 2023 Hayashi citation, no stray H1 outside the title.
 8. Any docker image named in the README matches `main`.
+9. No dataset, study or reproduction-project names (see "Apps are dataset-agnostic").
 
 ## Repository Hygiene
 
