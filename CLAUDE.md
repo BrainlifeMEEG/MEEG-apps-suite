@@ -84,6 +84,7 @@ third-party personal images are being phased out.
 |---|---|
 | `docker://brainlifemeeg/mne:1.12.1` | Default for every app that only needs MNE-Python |
 | `docker://brainlifemeeg/mne-freesurfer:1.12.1-7.4.1` | Apps that call FreeSurfer binaries or need Qt/pyvista offscreen 3D rendering (coreg, forward, source-estimate, label-timecourse, make-bem, source-space) |
+| `docker://brainlifemeeg/mne-freesurfer:1.12.1-7.4.1-r1` | Same image plus `fsafd/`, required by `recon-all -all` (app-freesurfer-MEEG) |
 | `docker://brainlifemeeg/mne-fsaverage:1.12.1` | Apps that need the `fsaverage` template subject baked in (gedai, gedai-epo) |
 
 Image sources live in `docker-mne/`, `docker-mne-freesurfer/` and `docker-mne-fsaverage/`; read
@@ -116,7 +117,7 @@ the README there before adding or bumping an image. Extra Python packages not in
 - Examples: `psd`, `peak-amplitude`, `peak-frequency`
 
 ### Source modelling
-- Examples: `make-bem`, `coreg`, `source-space`, `forward`, `noise-covariance`, `inverse-operator`, `source-estimate`, `label-timecourse`
+- Examples: `app-freesurfer-MEEG` (recon-all, produces the `neuro/freesurfer` subject the others consume), `make-bem`, `coreg`, `source-space`, `forward`, `noise-covariance`, `inverse-operator`, `source-estimate`, `label-timecourse`
 
 ## Development Guidelines
 

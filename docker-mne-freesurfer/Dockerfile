@@ -40,9 +40,12 @@ ENV SUBJECTS_DIR=/opt/mne_data/subjects
 # nothing duplicates the extracted content the way brainlife/mne-freesurfer:
 # 7.3.2-1.2.1's separate `chmod -R` layers did (see docker-mne/README.md for
 # the root-cause writeup). Strip list proven safe by
-# aunnikri642/app-freesurfer-mne-source-recon. NOT stripping `mni/`
-# (mkheadsurf's Perl5 libs live there) or `average/`/`subjects/` (used by
-# BEM/coreg default-template fallbacks).
+# aunnikri642/app-freesurfer-mne-source-recon for the BEM/coreg tools. NOT
+# stripping `mni/` (mkheadsurf's Perl5 libs live there), `average/`/`subjects/`
+# (default-template fallbacks) or `fsafd/` (talairach_afd, run by every
+# `recon-all -all` Talairach failure check, reads fsafd/TalairachingMean.adf;
+# stripping it made recon-all fail with "ERROR: Talairach failed!", found
+# running the app-freesurfer-MEEG smoke test; see Dockerfile.r1).
 RUN mkdir -p "${FREESURFER_HOME}" && \
     wget -qO /tmp/freesurfer.tar.gz \
         https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/7.4.1/freesurfer-linux-centos7_x86_64-7.4.1.tar.gz && \
@@ -51,7 +54,6 @@ RUN mkdir -p "${FREESURFER_HOME}" && \
     rm -rf "${FREESURFER_HOME}/trctrain" \
            "${FREESURFER_HOME}/diffusion" \
            "${FREESURFER_HOME}/docs" \
-           "${FREESURFER_HOME}/fsafd" \
            "${FREESURFER_HOME}/matlab" \
            "${FREESURFER_HOME}/models" \
            "${FREESURFER_HOME}/tktools"

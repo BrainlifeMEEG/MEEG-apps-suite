@@ -1,0 +1,20 @@
+# brainlifemeeg/mne-freesurfer:1.12.1-7.4.1-r1
+#
+# 1.12.1-7.4.1 plus FreeSurfer's fsafd/ directory. The original image stripped
+# it, but talairach_afd (the Talairach failure check every `recon-all -all` runs
+# unless -notal-check is given) reads fsafd/TalairachingMean.adf and aborts with
+# "ERROR: Talairach failed!" without it.
+#
+# Built as a thin layer on top of the published image instead of rebuilding from
+# `Dockerfile` (that needs ~25 GB of free disk for the unpacked FreeSurfer tree).
+# The tarball is streamed, so only fsafd/ is written. A clean rebuild from
+# `Dockerfile` (which no longer strips fsafd/) gives the same content.
+FROM brainlifemeeg/mne-freesurfer:1.12.1-7.4.1
+
+# Members are stored as ./freesurfer/..., so the extraction pattern needs the ./ prefix;
+# the test makes the build fail instead of shipping an image where nothing matched.
+RUN wget -qO- https://surfer.nmr.mgh.harvard.edu/pub/dist/freesurfer/7.4.1/freesurfer-linux-centos7_x86_64-7.4.1.tar.gz \
+    | tar --no-same-owner -xz -C /opt ./freesurfer/fsafd \
+    && test -s /opt/freesurfer/fsafd/TalairachingMean.adf
+
+CMD ["python3"]

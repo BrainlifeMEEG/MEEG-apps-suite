@@ -10,6 +10,23 @@ MNE image. Built and smoke-tested locally, published as
 Tag order is `<mne-version>-<freesurfer-version>` (MNE is the primary library
 here; the old image used the reverse order, `7.3.2-1.2.1`).
 
+## Tags
+
+| tag | content | use for |
+|---|---|---|
+| `1.12.1-7.4.1` | first release (fsafd/ stripped) | BEM / coregistration apps (`mri_watershed`, `mkheadsurf`); cannot run a full `recon-all -all` |
+| `1.12.1-7.4.1-r1` | `1.12.1-7.4.1` plus `fsafd/` (36 KB) | everything above, **and `recon-all`** (`app-freesurfer-MEEG`) |
+
+Why `r1`: `recon-all -all` runs `talairach_afd` (Talairach failure check), which reads
+`/opt/freesurfer/fsafd/TalairachingMean.adf`. The first release stripped `fsafd/` (the strip
+list had only been validated for the BEM/coreg tools), so every `recon-all -all` ended with
+`ERROR: Talairach failed!`. Found by the `app-freesurfer-MEEG` smoke test (2026-12-02) on the
+public `bert` sample; `talairach_afd` run on the same transform fails on `1.12.1-7.4.1` and
+passes on `-r1`. `Dockerfile.r1` is the thin patch layer that was actually built and pushed
+(a full rebuild from `Dockerfile` needs ~25 GB of free disk); `Dockerfile` itself no longer
+strips `fsafd/`, so a clean rebuild gives the same content. Existing apps keep pointing at
+`1.12.1-7.4.1` and are unaffected.
+
 ## What this image is for
 
 The MEG/EEG source-localization apps need FreeSurfer surfaces/tools in
@@ -24,11 +41,14 @@ requirements beyond plain MNE are:
 | `mri_watershed` binary | make-watershed-bem, bem | FreeSurfer install |
 | `mkheadsurf` (Perl script) | coreg (`make_scalp_surfaces`) | FreeSurfer install + `perl` + `mni/` Perl5 libs |
 | Qt offscreen 3D render (`pyvistaqt`) | coreg, forward, source-estimate, label-timecourse | `pyvistaqt`+`qtpy`+`PyQt5` + Qt/XCB libs |
+| `recon-all` (full cortical reconstruction) | app-freesurfer-MEEG (needs tag `-r1`) | FreeSurfer install incl. `fsafd/` |
 | `fsaverage` template subject | forward, source-estimate, label-timecourse (fallback paths) | baked in at `/opt/mne_data/subjects` |
 
-No app calls an MCR/MATLAB-runtime-dependent FreeSurfer tool
-(`mri_normalize`, `talairach_avi`, `mris_ca_label`, `qatools.sh`, …), so the
+No app calls an MCR/MATLAB-runtime-dependent FreeSurfer tool, so the
 MATLAB Compiler Runtimes that dominate the old image are not installed.
+`recon-all` itself does not need them (`mri_normalize`, `talairach_avi`, `mri_nu_correct.mni`
+and skull stripping ran without one in the `-autorecon1` smoke test below), but the optional
+`segmentHA_*.sh`, `segmentThalamicNuclei.sh`, `segmentBS.sh` and `qatools.py` do: they are not usable here.
 
 ## Why the old image is 15.52 GB (and this one is ~8.4 GB)
 
@@ -122,6 +142,12 @@ Key differences from the old recipe, each evidence-based (not guessed):
   `outer_skin`, `brain`) — the exact code path `make-watershed-bem` and
   `app-bem-v2` use. Without a license it fails only at FreeSurfer's license
   gate, confirming the wiring is otherwise complete.
+- **`recon-all -autorecon1`** (2026-12-02, public `bert` sample converted to NIfTI, 4 threads,
+  license bind-mounted): on `-r1` all stages (motion correction, Talairach incl. the failure
+  check, nu correction, intensity normalization, skull stripping) complete. On `1.12.1-7.4.1`
+  the same run stops at the Talairach failure check (missing `fsafd/`); with `-notal-check` it
+  completes in ~10 min. The later stages (`-autorecon2`, `-autorecon3`) are verified by the
+  platform run of `app-freesurfer-MEEG` on the ICM resource.
 - Final image ~8.4 GB compressed vs. 15.52 GB for the old image (~46%
   smaller), with no MCR and no chmod-duplication artifacts.
 
