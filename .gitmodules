@@ -282,3 +282,6 @@
 [submodule "annotate-raw"]
 	path = annotate-raw
 	url = git@github.com:BrainlifeMEEG/annotate-raw.git
+[submodule "app-freesurfer-MEEG"]
+	path = app-freesurfer-MEEG
+	url = https://github.com/BrainlifeMEEG/app-freesurfer-MEEG.git
