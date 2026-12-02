@@ -236,8 +236,9 @@ Sections, in this order:
      <a href="license.txt"><img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey.svg" alt="License"></a>
    </p>
    ```
-   The name is human-readable (e.g. "Filter Raw MEG/EEG Data"), not the repo name and never
-   another app's. If the app has no DOI yet, the Run badge links `https://brainlife.io/app/<app_id>`.
+   The name is human-readable and descriptive (e.g. "Filter Raw MEG/EEG Data"), not the repo name
+   (or a respelling of it) and never another app's; the same title is used for the App bullet in
+   `## Citing`. If the app has no DOI yet, the Run badge links `https://brainlife.io/app/<app_id>`.
    An app with a different license (e.g. gedai, PolyForm Noncommercial) names that license in the
    License badge.
 2. `## At a glance` — the block below, between the two HTML comment markers, kept verbatim
@@ -285,13 +286,22 @@ Sections, in this order:
    ```
    Inputs are named by **config key** (never by a filename like "meg.fif" and never by the
    registration id). Outputs list every output the app writes — `out_dir`, `out_figs` and
-   `out_report/report.html` when produced. The **Requires** row appears only when `main` needs
-   something beyond the image (`FS_LICENSE`, a run-time `pip install`). Omit `<details>` when the
-   app has no parameters beyond its inputs.
+   `out_report/report.html` when produced. Datatypes are the ones **registered on brainlife.io**
+   for that input/output (resolve them from the Warehouse record); an output the app writes but
+   that is not registered is still listed, with the conventional `generic/image/png` (figures) or
+   `report/html` (report), and the gap is reported to the maintainers rather than hidden. The
+   **Resources** row gives `N CPU(s)` and, when `main` states them, `M GB memory` and `H h walltime`
+   (singular "1 CPU"). The **Requires** row appears only when `main` needs something beyond the
+   image (`FS_LICENSE`, a run-time `pip install`). Omit `<details>` when the app has no
+   parameters beyond its inputs. The Parameters **Default** column is the value the code applies
+   when the key is absent or blank (read `main.py` and `load_config()`), or `required` when there
+   is none; the example values in `config.json` are not defaults. Where the registration
+   declares a different default, report it instead of copying it.
 3. `## Running the App` — `### On brainlife.io` (link the DOI, name the inputs by config key, "press
    **Execute**", say what is saved to the project) and `### Locally` (needs Singularity/Apptainer with
-   the image named in `main`, and `jq`; numbered steps: clone, create `config.json` with the config
-   keys and neutral placeholder paths, run `./main`). All shell commands go inside a fenced code
+   the image named in `main`, plus anything else `main` really uses — list `jq` only if `main`
+   calls it; numbered steps: `git clone --recurse-submodules --branch v1.0 <repo url>`, create
+   `config.json` with the config keys and neutral placeholder paths, run `./main`). All shell commands go inside a fenced code
    block; a `# comment` outside a fence renders as a stray H1.
 4. The app's own sections, kept when still accurate and placed here: `## Configuration Parameters`
    (a table with one row per config key that `main.py` reads: `| key | type | default | description |`,
@@ -306,7 +316,9 @@ Sections, in this order:
    - `Hayashi S, Caron BA, Heinsfeld AS, et al. brainlife.io: a decentralized and open-source cloud platform to support neuroscience research. *Nature Methods* 21:809–813 (2024). [doi:10.1038/s41592-024-02237-2](https://doi.org/10.1038/s41592-024-02237-2)`
    - `Avesani P, McPherson B, Hayashi S, et al. The open diffusion data derivatives, brain data upcycling via integrated publishing of derivatives and reproducible open cloud services. *Scientific Data* 6:69 (2019). [doi:10.1038/s41597-019-0073-y](https://doi.org/10.1038/s41597-019-0073-y)`
 6. `## Authors` — `- Name (https://github.com/handle)`, optionally followed by a `**Contributors**` list in
-   the same format. No e-mail addresses.
+   the same format. No e-mail addresses. List the people already named in the previous README or
+   the PR; do not add people from git history alone, and do not invent handles — a person without
+   a verified handle appears as a plain name and is reported.
 7. `## Funding` — these badges, then the `<sub>` sentence, verbatim:
    ```markdown
    [![Wellcome-226486/Z/22/Z](https://img.shields.io/badge/Wellcome-226486%2FZ%2F22%2FZ-purple.svg)](https://wellcome.org/)
@@ -349,7 +361,7 @@ only if every item passes:
 3. Sections `At a glance`, `Running the App`, `Configuration Parameters` (unless the app reads no config keys), `Citing`, `Authors`, `Funding`, `License` all present, in that order (the app's own extra sections sit between `Running the App` and `Citing`).
 4. Inputs (in the block and in `Running the App`) are named by config key, and every config key read in `main.py` appears in the Inputs table or the Parameters table; Parameters keys, types and defaults equal `config.json`/`main.py`, in both the block and `Configuration Parameters`.
 5. The Outputs table lists every output `main.py` writes (`out_dir`, `out_figs`, `out_report` as applicable).
-6. The Container row and any docker image named in the README match `main`; Resources match the `main` header; `Requires` lists `FS_LICENSE` iff `main` passes it.
+6. The Container row and any docker image named in the README match `main`; Resources match the `main` header (CPUs, plus memory and walltime when `main` states them; "1 CPU" not "1 CPUs"); `Requires` lists `FS_LICENSE` iff `main` passes it; `jq` is mentioned only if `main` calls it; the header License badge links an existing license file.
 7. Citing includes the App DOI, Gramfort 2013, Hayashi 2024 (Nat Methods) and Avesani 2019.
 8. All fifteen funding badges (including ANR-20-NEUC-0004) and the `<sub>` sentence are present, verbatim from this policy.
 9. The License sentence matches the repo's license file; no "See LICENSE".
