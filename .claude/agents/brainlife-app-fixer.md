@@ -26,7 +26,9 @@ You fix conventions — imports, file/directory structure, naming, the product.j
 - **README out of policy**: restructure the README to the section order in "App README policy". Keep the app's existing prose where it is still accurate; move it into the right section rather than rewriting it.
   - Build the Configuration Parameters table and Inputs from what `main.py` actually reads and from `config.json` (keys, types, defaults). Never invent a default, a parameter or a scientific claim.
   - Get the DOI or app id for the badge from the Warehouse API (`GET https://brainlife.io/api/warehouse/app?find={"github":{"$regex":"<org>/<repo>","$options":"i"}}`), not from memory.
-  - Copy the funding badges and citations verbatim from the policy section.
+  - Copy the funding badges, the `<sub>` sentence, the header/block skeleton and the citations verbatim from the policy section.
+  - Name inputs by config key, never by the registration's input id; take Container/Resources/Requires from `main`; list `out_dir`/`out_figs`/`out_report` as `main.py` writes them; keep the `brainlife-app:begin/end` markers; use the repo's real license sentence.
+  - When a brainlife-team README PR has been merged in, treat its generated block as a draft: verify every row of it against `config.json`, `main.py` and `main` and correct what differs.
 
 ## After fixing
 

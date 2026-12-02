@@ -146,7 +146,7 @@ Apps are generic tools and are not related to any dataset, study or reproduction
 Rules:
 - Justify an app change in generic terms (channel types, behaviour, data properties), never by what a dataset or an original pipeline does. Dataset-specific reasoning, comparisons with original scripts and paper citations go in `local_scripts/<project>/` (or the chat), not in the app.
 - `config.json` example input paths are neutral placeholders (e.g. `/path/to/sub-01_task-example_raw.fif`), not paths into a real dataset.
-- Citing the paper of a method an app implements (e.g. the autoreject package) is attribution and goes in the README `Citations` section; that is the only allowed paper mention.
+- Citing the paper of a method an app implements (e.g. the autoreject package) is attribution and goes in the README `Citing` section; that is the only allowed paper mention.
 - Before committing in an app, grep the diff and the commit message for the names above and for `ds` followed by six digits.
 
 ### Output file naming conventions:
@@ -213,51 +213,130 @@ Rules:
 
 ## App README policy
 
-Every app's `README.md` follows this structure, in this order. It documents what the code
-actually does; take parameter names, types and defaults from `main.py` and `config.json`, never
-from memory.
+Every app's `README.md` follows the standard brainlife.io App layout below (adopted in
+December 2026 from the brainlife team's README PRs on every BrainlifeMEEG app repo), with the
+corrections that keep it truthful. It documents what the code actually does: take input keys,
+parameter names, types and defaults, the container image and the resources from `config.json`,
+`main.py` and `main`, never from memory and never from the brainlife.io registration (the
+registration's input ids, e.g. `fif`, are not the config keys, e.g. `mne`).
 
-1. **Title** — `# <Human-readable app name>` (e.g. "Filter Raw MEG/EEG Data"), not the repo name and
-   never another app's title copied over.
-2. **Badges**, directly under the title:
-   - Run on Brainlife.io, linking the app's DOI:
-     `[![Run on Brainlife.io](https://img.shields.io/badge/Brainlife-bl.app.NNN-blue.svg)](https://doi.org/10.25663/brainlife.app.NNN)`.
-     If the app has no DOI yet, link `https://brainlife.io/app/<app_id>` instead.
-3. `## Description` — one or two paragraphs on what the app does and which MNE function/method it
-   uses, then "The app generates:" with a bullet list of outputs.
-4. `## Inputs` — one bullet per input, named by its **config key** and datatype:
-   ``- **`mne`** (`neuro/meeg/mne/raw`): continuous data to filter (required)``.
-   Never name an input by a filename like "meg.fif".
-5. `## Outputs` — one bullet per output, with its path and datatype, including
-   `out_report/report.html` and figures when the app produces them.
-6. `## Configuration Parameters` — a table with one row per config key that `main.py` reads:
-   `| key | type | default | description |`. Keys, types and defaults must match `main.py` and
-   `config.json`.
-7. `## Usage` — `### Running on Brainlife.io` (numbered steps) and `### Local Testing`. All shell
-   commands go inside a fenced code block; a `# comment` outside a fence renders as a stray H1.
-8. Optional: `## Technical Details`, `## Limitations`, `## Pipeline Position`.
-9. `## Authors` — `- Name (https://github.com/handle)`.
-10. `## Citations` — always:
-    - Hayashi, S., Caron, B.A., Heinsfeld, A.S. et al. brainlife.io: a decentralized and open-source cloud platform to support neuroscience research. Nat Methods 21, 809–813 (2024). https://doi.org/10.1038/s41592-024-02237-2
-    - Gramfort, A. et al. MEG and EEG data analysis with MNE-Python. Front. Neurosci. 7, 267 (2013). https://doi.org/10.3389/fnins.2013.00267
-    - plus the paper for the specific algorithm, where one applies.
-11. `## Funding Acknowledgement` — the standard sentence plus these six badges:
-    ```markdown
-    [![NSF-BCS-1734853](https://img.shields.io/badge/NSF_BCS-1734853-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1734853)
-    [![NSF-BCS-1636893](https://img.shields.io/badge/NSF_BCS-1636893-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1636893)
-    [![NSF-ACI-1916518](https://img.shields.io/badge/NSF_ACI-1916518-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1916518)
-    [![NSF-IIS-1912270](https://img.shields.io/badge/NSF_IIS-1912270-blue.svg)](https://nsf.gov/awardsearch/showAward?AWD_ID=1912270)
-    [![NIH-NIBIB-R01EB029272](https://img.shields.io/badge/NIH_NIBIB-R01EB029272-green.svg)](https://grantome.com/grant/NIH/R01-EB029272-01)
-    [![NIH-NIBIB-R01EB030896](https://img.shields.io/badge/NIH_NIBIB-R01EB030896-green.svg)](https://grantome.com/grant/NIH/R01-EB030896-01)
-    ```
-12. `## License` — `Copyright (c) <year> MEEG Brainlife team. Licensed under AGPL-3.0, see [license.txt](license.txt).`
-    Apps wrapping a differently-licensed library (e.g. gedai, PolyForm Noncommercial) state that
-    license here instead and keep the notice block near the top.
+Sections, in this order:
+
+1. **Header** — centered HTML, not a `#` heading:
+   ```html
+   <h1 align="center">Human-readable app name</h1>
+
+   <p align="center">
+     One-line summary (the same sentence as the bold summary inside the block).
+   </p>
+
+   <p align="center">
+     <a href="https://github.com/brainlife/abcd-spec"><img src="https://img.shields.io/badge/ABCD_Spec-v1.1-green.svg" alt="ABCD Spec v1.1"></a>
+     <a href="https://doi.org/10.25663/brainlife.app.NNN"><img src="https://img.shields.io/badge/Brainlife-brainlife.app.NNN-blue.svg" alt="Run on brainlife.io"></a>
+     <a href="license.txt"><img src="https://img.shields.io/badge/License-AGPL--3.0-lightgrey.svg" alt="License"></a>
+   </p>
+   ```
+   The name is human-readable (e.g. "Filter Raw MEG/EEG Data"), not the repo name and never
+   another app's. If the app has no DOI yet, the Run badge links `https://brainlife.io/app/<app_id>`.
+   An app with a different license (e.g. gedai, PolyForm Noncommercial) names that license in the
+   License badge.
+2. `## At a glance` — the block below, between the two HTML comment markers, kept verbatim
+   (brainlife tooling looks for them; each appears exactly once). No emoji.
+   ```markdown
+   <!-- brainlife-app:begin (generated from the App manifest; edit the manifest, not this block) -->
+
+   > **One-line summary.**
+
+   One paragraph: what the app does, which MNE function(s) it calls, when to use it, what it needs.
+
+   | | |
+   |---|---|
+   | **Inputs** | `neuro/meeg/mne/raw` |
+   | **Outputs** | `neuro/meeg/mne/raw` · `generic/image/png` · `report/html` |
+   | **Container** | `brainlifemeeg/mne:1.12.1` |
+   | **Resources** | 4 CPUs · 20 GB memory |
+   | **Requires** | `FS_LICENSE` |
+   | **Run it** | [doi.org/10.25663/brainlife.app.NNN](https://doi.org/10.25663/brainlife.app.NNN) |
+
+   #### Inputs
+
+   | Input | Datatype | Required | Description |
+   |---|---|---|---|
+   | `mne` | `neuro/meeg/mne/raw` | yes | Continuous data to filter. |
+
+   #### Outputs
+
+   | Output | Datatype | Description |
+   |---|---|---|
+   | `out_dir` | `neuro/meeg/mne/raw` | Filtered data (`raw.fif`). |
+   | `out_figs` | `generic/image/png` | Frequency-response and PSD plots. |
+   | `out_report` | `report/html` | HTML QC report (`report.html`). |
+
+   <details>
+   <summary><b>Parameters</b> (N)</summary>
+
+   | Parameter | Type | Default | Description |
+   |---|---|---|---|
+   | `l_freq` | number | `1` | Lower pass-band edge (Hz). |
+
+   </details>
+
+   <!-- brainlife-app:end -->
+   ```
+   Inputs are named by **config key** (never by a filename like "meg.fif" and never by the
+   registration id). Outputs list every output the app writes — `out_dir`, `out_figs` and
+   `out_report/report.html` when produced. The **Requires** row appears only when `main` needs
+   something beyond the image (`FS_LICENSE`, a run-time `pip install`). Omit `<details>` when the
+   app has no parameters beyond its inputs.
+3. `## Running the App` — `### On brainlife.io` (link the DOI, name the inputs by config key, "press
+   **Execute**", say what is saved to the project) and `### Locally` (needs Singularity/Apptainer with
+   the image named in `main`, and `jq`; numbered steps: clone, create `config.json` with the config
+   keys and neutral placeholder paths, run `./main`). All shell commands go inside a fenced code
+   block; a `# comment` outside a fence renders as a stray H1.
+4. The app's own sections, kept when still accurate and placed here: `## Configuration Parameters`
+   (a table with one row per config key that `main.py` reads: `| key | type | default | description |`,
+   same keys, types and defaults as the block's Parameters and as `config.json`; omit only if the
+   app reads no config keys), `## Local Testing`, `## Technical Details`, `## Limitations`,
+   `## Pipeline Position`.
+5. `## Citing` — the sentence "If you use this App, please cite it, the software it builds on and
+   brainlife.io:" followed by these bullets, in this order:
+   - the App itself: `<App name>. brainlife.io App. [doi:10.25663/brainlife.app.NNN](https://doi.org/10.25663/brainlife.app.NNN)`
+   - `Gramfort A, et al. MEG and EEG data analysis with MNE-Python. Front Neurosci 7(267):1-13 (2013). [doi:10.3389/fnins.2013.00267](https://doi.org/10.3389/fnins.2013.00267)`
+   - the paper for the specific software or algorithm, where one applies (e.g. FreeSurfer: `Fischl. FreeSurfer. *NeuroImage* 62:774-781 (2012). [doi:10.1016/j.neuroimage.2012.01.021](https://doi.org/10.1016/j.neuroimage.2012.01.021)`)
+   - `Hayashi S, Caron BA, Heinsfeld AS, et al. brainlife.io: a decentralized and open-source cloud platform to support neuroscience research. *Nature Methods* 21:809–813 (2024). [doi:10.1038/s41592-024-02237-2](https://doi.org/10.1038/s41592-024-02237-2)`
+   - `Avesani P, McPherson B, Hayashi S, et al. The open diffusion data derivatives, brain data upcycling via integrated publishing of derivatives and reproducible open cloud services. *Scientific Data* 6:69 (2019). [doi:10.1038/s41597-019-0073-y](https://doi.org/10.1038/s41597-019-0073-y)`
+6. `## Authors` — `- Name (https://github.com/handle)`, optionally followed by a `**Contributors**` list in
+   the same format. No e-mail addresses.
+7. `## Funding` — these badges, then the `<sub>` sentence, verbatim:
+   ```markdown
+   [![Wellcome-226486/Z/22/Z](https://img.shields.io/badge/Wellcome-226486%2FZ%2F22%2FZ-purple.svg)](https://wellcome.org/)
+   [![NIH-NINDS-U24NS140384](https://img.shields.io/badge/NIH_NINDS-U24NS140384-green.svg)](https://reporter.nih.gov/project-details/11261037)
+   [![NIH-NINDS-UM1NS132207](https://img.shields.io/badge/NIH_NINDS-UM1NS132207-green.svg)](https://reporter.nih.gov/project-details/11411328)
+   [![NIH-NIBIB-R01EB029272](https://img.shields.io/badge/NIH_NIBIB-R01EB029272-green.svg)](https://reporter.nih.gov/project-details/10262925)
+   [![NIH-NIBIB-R01EB030896](https://img.shields.io/badge/NIH_NIBIB-R01EB030896-green.svg)](https://reporter.nih.gov/project-details/10428625)
+   [![NIH-NIMH-R01MH126699](https://img.shields.io/badge/NIH_NIMH-R01MH126699-green.svg)](https://reporter.nih.gov/project-details/10460628)
+   [![NIH-NIDCD-R01DC020088](https://img.shields.io/badge/NIH_NIDCD-R01DC020088-green.svg)](https://reporter.nih.gov/project-details/11140284)
+   [![NSF-BCS-1734853](https://img.shields.io/badge/NSF_BCS-1734853-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1734853)
+   [![NSF-BCS-2203524](https://img.shields.io/badge/NSF_BCS-2203524-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2203524)
+   [![NSF-IIS-1636893](https://img.shields.io/badge/NSF_IIS-1636893-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1636893)
+   [![NSF-OAC-2148729](https://img.shields.io/badge/NSF_OAC-2148729-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2148729)
+   [![NSF-IIS-1912270](https://img.shields.io/badge/NSF_IIS-1912270-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1912270)
+   [![NSF-IIS-2148700](https://img.shields.io/badge/NSF_IIS-2148700-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2148700)
+   [![NSF-OAC-1916518](https://img.shields.io/badge/NSF_OAC-1916518-blue.svg)](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1916518)
+   [![ANR-20-NEUC-0004](https://img.shields.io/badge/ANR-20--NEUC--0004-orange.svg)](https://anr.fr/Project-ANR-20-NEUC-0004/)
+
+   <sub>brainlife.io, which runs this App, is publicly funded by Wellcome, the U.S. National Institutes of Health and the U.S. National Science Foundation; acknowledging that support helps keep it running. These Apps were also supported by the French Agence Nationale de la Recherche (ANR-20-NEUC-0004).</sub>
+   ```
+8. `## License` — `Copyright (c) <year> MEEG Brainlife team. Licensed under AGPL-3.0, see [license.txt](license.txt).`
+   Apps wrapping a differently-licensed library (e.g. gedai, PolyForm Noncommercial) state that
+   license here instead and keep the notice block near the top. Never "See LICENSE" (no such file).
 
 Not allowed:
+- the legacy sections `Description`, `Inputs`, `Outputs`, `Usage`, `Citations`, `Funding Acknowledgement` and a markdown `# Title` — their content lives in the layout above;
 - a second, trailing `## Citation` block repeating the Hayashi reference;
 - the 2023 arXiv/PMC version of the Hayashi citation;
 - the old "Documentation" style (a numbered "Input file is / Output files are" list instead of sections);
+- input names taken from the brainlife.io registration instead of the config keys;
 - repo names, branch names or docker images that don't match the app's current `main` and registration.
 
 ### README checklist
@@ -265,20 +344,23 @@ Not allowed:
 The auditor reports, and the inventory sheet's `Readme` column records, a README as compliant
 only if every item passes:
 
-1. H1 title present, not the repo name, not another app's name.
-2. Run-on-Brainlife badge present, linking a DOI or a brainlife.io app id.
-3. Sections `Description`, `Inputs`, `Outputs`, `Configuration Parameters` (unless the app reads no config keys), `Usage`, `Authors`, `Citations`, `Funding Acknowledgement`, `License` all present, in that order.
-4. Every config key read in `main.py` appears in the Configuration Parameters table or as an input.
-5. Citations include Hayashi 2024 (Nat Methods) and Gramfort 2013.
-6. All six funding badges present, including both NIH grants.
-7. No duplicate trailing `## Citation`, no 2023 Hayashi citation, no stray H1 outside the title.
-8. Any docker image named in the README matches `main`.
-9. No dataset, study or reproduction-project names (see "Apps are dataset-agnostic").
+1. Header present: `<h1 align="center">` title (human-readable, not the repo name, not another app's), a centered one-line summary, and a badge row with the Run-on-brainlife badge linking a DOI or a brainlife.io app id.
+2. The `<!-- brainlife-app:begin` and `<!-- brainlife-app:end -->` markers each appear exactly once, in that order, inside `## At a glance`.
+3. Sections `At a glance`, `Running the App`, `Configuration Parameters` (unless the app reads no config keys), `Citing`, `Authors`, `Funding`, `License` all present, in that order (the app's own extra sections sit between `Running the App` and `Citing`).
+4. Inputs (in the block and in `Running the App`) are named by config key, and every config key read in `main.py` appears in the Inputs table or the Parameters table; Parameters keys, types and defaults equal `config.json`/`main.py`, in both the block and `Configuration Parameters`.
+5. The Outputs table lists every output `main.py` writes (`out_dir`, `out_figs`, `out_report` as applicable).
+6. The Container row and any docker image named in the README match `main`; Resources match the `main` header; `Requires` lists `FS_LICENSE` iff `main` passes it.
+7. Citing includes the App DOI, Gramfort 2013, Hayashi 2024 (Nat Methods) and Avesani 2019.
+8. All fifteen funding badges (including ANR-20-NEUC-0004) and the `<sub>` sentence are present, verbatim from this policy.
+9. The License sentence matches the repo's license file; no "See LICENSE".
+10. No duplicate trailing `## Citation`, no 2023 Hayashi citation, no `#` heading outside code fences (all shell commands are fenced).
+11. No dataset, study or reproduction-project names (see "Apps are dataset-agnostic").
 
 ## Repository Hygiene
 
 - When an app is renamed or retired, remove its entry from the root `.gitmodules` — do not leave orphaned submodule declarations pointing at a directory that no longer exists.
 - Superseded reports and status documents go to `docs/archive/`, not the repo root.
+- **Branches**: `v1.0` is the default branch of every app repo (GitHub setting) and the `github_branch` of its brainlife.io registration. READMEs and fixes land on `v1.0`; a README PR targeting `master`/`main` is applied to `v1.0` instead. Check a registration with `GET https://brainlife.io/api/warehouse/app?find={"github":{"$regex":"<org>/<repo>","$options":"i"}}`.
 
 ## CLI use and Brainlife documentation
 
