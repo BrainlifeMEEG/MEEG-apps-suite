@@ -66,7 +66,7 @@ Every app typically contains:
 - Executed via Singularity for HPC compatibility
 
 ### Output Structure
-- `out_dir/` - Primary data outputs (e.g., `raw.fif`, `epo.fif`)
+- `out_dir/` - Primary data outputs (e.g., `raw.fif`, `meg-epo.fif`; see "Output file naming conventions")
 - `out_figs/` - PNG plots and visualizations
 - `out_report/` - HTML reports (MNE Report html)
 - `product.json` - Metadata for Brainlife.io interface
@@ -150,12 +150,18 @@ Rules:
 - Before committing in an app, grep the diff and the commit message for the names above and for `ds` followed by six digits.
 
 ### Output file naming conventions:
-- Raw data files should be called raw.fif
-- Epoched data files should be called epo.fif
-- Evoked data files should be called ave.fif
-- ICA solutions should be called ica.fif
-- SSP/ECG/EOG projectors should be called proj.fif
-- Any other derived artifact not covered above should use `<type>.fif` with the MNE-conventional suffix — never a custom filename
+The file name an app writes into `out_dir/` is the one its **registered brainlife.io output datatype requires**
+(the platform's `validator-catalog` rejects the output otherwise). Read it from the datatype record
+(`GET https://brainlife.io/api/warehouse/datatype?find={"name":"<datatype>"}`, field `files`) before renaming
+any output; never rename an output to fit a convention listed here.
+- Raw data files are called `raw.fif` (`neuro/meeg/mne/raw`)
+- Epoched data files are called `meg-epo.fif` (`neuro/meeg/mne/epochs`; not `epo.fif`. The `-epo.fif` suffix is also what MNE's own file-name check expects)
+- Evoked data files are called `ave.fif` (`neuro/meeg/mne/evoked`)
+- ICA solutions are called `ica.fif` (`neuro/meeg/mne/ica`)
+- SSP/ECG/EOG projectors are called `proj.fif` (`neuro/meeg/mne/projection`)
+- Noise covariance is called `cov.fif` (`neuro/meeg/mne/covariance`); forward model `fwd.fif`, inverse operator `inv.fif` (`neuro/meeg/mne/forward-inverse`)
+- Apps registered with the BIDS-style MEG recording datatype `neuro/meg/fif` (e.g. `maxwell-filter`) write `meg.fif`
+- Any other derived artifact not covered above uses the file name of its registered datatype, or `<type>.fif` with the MNE-conventional suffix if it has none — never a custom filename
 - reports are all called report.html
 - Exception: apps that accept a list of input files and refine each independently (rather than merging them into one output, e.g. `fif2mne`) may name outputs `<type>_<n>.fif` (e.g. `raw_1.fif`, `raw_2.fif`) when there is more than one, falling back to the plain `<type>.fif` name for a single input. This is the one sanctioned deviation from the single-fixed-name rule above.
 
